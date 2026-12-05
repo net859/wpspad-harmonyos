@@ -1,0 +1,17 @@
+{
+  "module": {
+    "name": "entry", "type": "entry", "mainElement": "EntryAbility",
+    "deviceTypes": ["phone"], "deliveryWithInstall": true, "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [{
+      "name": "EntryAbility", "srcEntry": "./ets/entryability/EntryAbility.ets",
+      "label": "$string:app_name", "icon": "$media:app_icon", "orientation": "landscape",
+      "exported": true,
+      "skills": [{"entities": ["entity.system.home"], "actions": ["ohos.want.action.home"]}]
+    }],
+    "requestPermissions": [{
+      "name": "ohos.permission.ACCESS_BLUETOOTH", "reason": "$string:bluetooth_reason",
+      "usedScene": {"abilities": ["EntryAbility"], "when": "inuse"}
+    }]
+  }
+}
